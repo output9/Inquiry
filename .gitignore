@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# Backend runtime data
+chroma_stores/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Editor
+.vscode/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+# Vite cache
+frontend/.vite/
+
+.venv/

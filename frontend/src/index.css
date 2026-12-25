@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FFFFFF;
+  --color-surface: #FAFAF9;
+  --color-ink: #14171F;
+  --color-ink-soft: #3A3F4B;
+  --color-slate: #6B7280;
+  --color-slate-light: #9BA1AC;
+  --color-hairline: #E7E7E2;
+  --color-bronze: #9C7A3C;
+  --color-bronze-soft: #C7A96B;
+  --color-verdigris: #2A6B5E;
+  --color-crimson: #9B3A30;
+
+  --font-display: 'Fraunces', 'Georgia', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+  }
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-bronze-soft);
+    color: var(--color-ink);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-bronze);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .hero-field {
+    background-image:
+      radial-gradient(ellipse 700px 500px at 12% -8%, rgba(156,122,60,0.10), transparent 60%),
+      radial-gradient(ellipse 600px 450px at 100% 10%, rgba(42,107,94,0.06), transparent 60%),
+      radial-gradient(circle at 1px 1px, rgba(20,23,31,0.06) 1px, transparent 0);
+    background-size: auto, auto, 24px 24px;
+  }
+  .elevate {
+    box-shadow: 0 1px 2px rgba(20,23,31,0.03), 0 10px 30px -14px rgba(20,23,31,0.14);
+  }
+  .elevate-lg {
+    box-shadow: 0 2px 6px rgba(20,23,31,0.04), 0 24px 60px -20px rgba(20,23,31,0.18);
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--color-hairline);
+    border-radius: 4px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
